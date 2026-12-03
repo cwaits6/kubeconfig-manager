@@ -171,14 +171,15 @@ if some succeed, those are merged and the sync reports its failures.
 #### Managed tokens and reviewed cleanup
 
 ```sh
-nkc --rancher --managed-tokens --token-ttl-hours 24
+nkc --rancher --managed-tokens
 nkc --rancher --cleanup-tokens
 nkc --rancher --cleanup-tokens --delete
 ```
 
 Managed mode creates a fresh cluster-scoped token on each sync, with an explicit
-lifetime (24 hours by default, subject to Rancher limits). Your configured API
-key needs permission to create and inspect its tokens. The CLI builds a
+lifetime (90 days / 2160 hours by default, subject to Rancher limits). Override
+it with `--token-ttl-hours`, for example `--token-ttl-hours 24` for one day.
+Your configured API key needs permission to create and inspect its tokens. The CLI builds a
 kubeconfig using Rancher's HTTPS proxy and verifies the new credential against
 the cluster's `/version` endpoint before publishing it. This mode does not call
 `generateKubeconfig`, and supplies only the Rancher proxy context, not direct
