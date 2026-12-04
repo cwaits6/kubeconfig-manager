@@ -1,3 +1,10 @@
+## [1.3.2](https://github.com/cwaits6/kubeconfig-manager/compare/v1.3.1...v1.3.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* default managed Rancher tokens to 90 days ([#17](https://github.com/cwaits6/kubeconfig-manager/issues/17)) ([d57646a](https://github.com/cwaits6/kubeconfig-manager/commit/d57646a364985b5f64bd4e965c78dbfe35e356c3))
+
 ## [1.3.1](https://github.com/cwaits6/kubeconfig-manager/compare/v1.3.0...v1.3.1) (2026-11-16)
 
 # [1.3.0](https://github.com/cwaits6/kubeconfig-manager/compare/v1.2.3...v1.3.0) (2026-11-10)
