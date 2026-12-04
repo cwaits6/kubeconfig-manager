@@ -355,7 +355,7 @@ def existing_context_names(path):
     return [entry['name'] for entry in config.get('contexts', [])
             if isinstance(entry, dict) and isinstance(entry.get('name'), str)]
 
-def rancher_sync(managed_tokens=False, rename=False, non_interactive=False, ttl_hours=24,
+def rancher_sync(managed_tokens=False, rename=False, non_interactive=False, ttl_hours=2160,
                  cleanup_tokens=False, delete=False):
     """
     Fetch kubeconfigs from all configured Rancher instances and merge them into ~/.kube/config.
@@ -456,7 +456,7 @@ def main():
     parser.add_argument("input_kubeconfig", nargs="?", help="Path to the kubeconfig file to merge.")
     parser.add_argument("--rancher", action="store_true", help="Fetch and merge kubeconfigs from all configured Rancher instances.")
     parser.add_argument('--managed-tokens', action='store_true', help='Create dedicated, tracked cluster-scoped tokens instead of Rancher-generated kubeconfig tokens.')
-    parser.add_argument('--token-ttl-hours', type=int, default=24, help='Managed token lifetime in hours (default: 24; Rancher may enforce a maximum).')
+    parser.add_argument('--token-ttl-hours', type=int, default=2160, help='Managed token lifetime in hours (default: 2160 / 90 days; Rancher may enforce a maximum).')
     parser.add_argument('--rename-contexts', action='store_true', help='Prompt again for saved Rancher context names.')
     parser.add_argument('--non-interactive', action='store_true', help='Use saved or default names without prompting.')
     parser.add_argument('--cleanup-tokens', action='store_true', help='Preview verified obsolete managed tokens without syncing.')
